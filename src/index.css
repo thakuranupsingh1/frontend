@@ -1,95 +1,403 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Root Variables */
+:root {
+  --bg-color: #f1f5f9;
+  --surface: #ffffff;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+
+  --border-color: #e2e8f0;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.08);
+  --shadow-lg: 0 10px 20px rgba(0,0,0,0.12);
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  min-height: 100vh;
+/* Reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 30px;
+/* Body */
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg-color);
+  color:var(--text-main);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+
+  animation:fadeIn .6s ease-in-out;
 }
 
-h1 {
-  text-align: center;
-  margin-bottom: 25px;
-  color: #222;
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
-.form {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
+/* Container */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
 }
 
-.form input {
-  flex: 1;
-  min-width: 200px;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  outline: none;
+/* Heading */
+h1{
+  text-align:center;
+  margin-bottom:35px;
+
+  font-size:2.7rem;
+  font-weight:700;
+
+  letter-spacing:-1px;
+
+  background:linear-gradient(135deg,#0f172a,#334155);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
-.form button {
-  padding: 12px 20px;
-  border: none;
-  background: #2563eb;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
+/* Form Section */
+.form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+
+  padding:24px;
+
+  background:var(--surface);
+
+  border-radius:var(--radius-lg);
+
+  border:1px solid var(--border-color);
+
+  box-shadow:var(--shadow-sm);
+
+  margin-bottom:40px;
 }
 
-.form button:hover {
-  opacity: 0.9;
+/* Inputs */
+.form input{
+  flex:1;
+  min-width:220px;
+
+  padding:14px 16px;
+
+  border:1.5px solid var(--border-color);
+
+  border-radius:var(--radius-sm);
+
+  background:#f8fafc;
+
+  font-size:16px;
+  font-family:inherit;
+
+  outline:none;
+
+  transition:0.3s;
 }
 
-.employee-grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(250px, 1fr)
+.form input::placeholder{
+  color:#94a3b8;
+}
+
+.form input:focus{
+  background:white;
+
+  border-color:#6366f1;
+
+  box-shadow:0 0 0 5px rgba(99,102,241,.15);
+}
+
+/* Button */
+.form button{
+  padding:14px 28px;
+
+  border:none;
+
+  border-radius:var(--radius-sm);
+
+  background:linear-gradient(
+      135deg,
+      #6366f1,
+      #4f46e5
   );
-  gap: 20px;
+
+  color:white;
+
+  font-size:15px;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+  min-width:160px;
 }
 
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
+.form button:hover{
+
+  background:linear-gradient(
+      135deg,
+      #4f46e5,
+      #4338ca
+  );
+
+  transform:translateY(-2px);
+
   box-shadow:
-    0 4px 12px rgba(0,0,0,0.08);
+  0 6px 14px rgba(79,70,229,.3);
 }
 
-.card h3 {
-  margin-bottom: 10px;
-  color: #111;
+.form button:active{
+  transform:scale(.98);
 }
 
-.card p {
-  margin-bottom: 8px;
-  color: #555;
+/* Employee Grid */
+.employee-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fill,minmax(280px,1fr));
+
+  gap:24px;
 }
 
-.delete-btn {
-  margin-top: 10px;
-  width: 100%;
-  padding: 10px;
-  border: none;
-  background: crimson;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
+/* Cards */
+.card{
+
+  position:relative;
+
+  overflow:hidden;
+
+  display:flex;
+
+  flex-direction:column;
+
+  padding:24px;
+
+  background:var(--surface);
+
+  border-radius:var(--radius-md);
+
+  border:1px solid var(--border-color);
+
+  box-shadow:var(--shadow-md);
+
+  transition:.3s;
 }
 
-.delete-btn:hover {
-  opacity: 0.9;
+.card::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:4px;
+
+  background:linear-gradient(
+      90deg,
+      #6366f1,
+      #8b5cf6
+  );
+}
+
+.card:hover{
+
+  transform:translateY(-8px);
+
+  box-shadow:var(--shadow-lg);
+}
+
+/* Card Title */
+.card h3{
+
+  font-size:1.3rem;
+
+  font-weight:700;
+
+  margin-bottom:16px;
+
+  padding-bottom:12px;
+
+  border-bottom:1px solid var(--border-color);
+
+  text-transform:capitalize;
+}
+
+/* Card Details */
+.card p{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  margin-bottom:12px;
+
+  color:var(--text-muted);
+
+  font-size:15px;
+}
+
+.card p strong{
+
+  color:var(--text-main);
+
+  font-weight:600;
+}
+
+/* Delete Button */
+.delete-btn{
+
+  margin-top:auto;
+
+  width:100%;
+
+  padding:12px;
+
+  border-radius:var(--radius-sm);
+
+  border:1px solid #fecaca;
+
+  background:#fef2f2;
+
+  color:var(--danger);
+
+  font-size:14px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.delete-btn:hover{
+
+  background:var(--danger);
+
+  color:white;
+
+  border-color:var(--danger);
+}
+
+.delete-btn:active{
+
+  transform:scale(.97);
+}
+
+/* Empty State */
+.empty-state{
+
+  background:white;
+
+  padding:50px;
+
+  border-radius:16px;
+
+  text-align:center;
+
+  box-shadow:var(--shadow-sm);
+}
+
+.empty-state h2{
+
+  margin-bottom:10px;
+
+  color:#475569;
+}
+
+.empty-state p{
+
+  color:#94a3b8;
+}
+
+/* Responsive */
+@media(max-width:640px){
+
+.container{
+
+padding:20px 16px;
+
+}
+
+h1{
+
+font-size:2rem;
+
+}
+
+.form{
+
+flex-direction:column;
+
+padding:18px;
+
+}
+
+.form input,
+.form button{
+
+width:100%;
+
+}
+
+}
+
+/* Dark Mode */
+@media(prefers-color-scheme:dark){
+
+:root{
+
+--bg-color:#0f172a;
+
+--surface:#1e293b;
+
+--text-main:#f8fafc;
+
+--text-muted:#cbd5e1;
+
+--border-color:#334155;
+
+}
+
+.form input{
+
+background:#334155;
+
+color:white;
+
+}
+
+.empty-state{
+
+background:#1e293b;
+
+}
+
 }
